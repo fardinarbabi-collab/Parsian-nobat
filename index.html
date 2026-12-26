@@ -77,17 +77,18 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 <div class="sum"><span id="cnt"></span><span id="tot"></span></div>
 <ol id="list"></ol></section>
 <section id="vRep" hidden><div class="sel"><select id="ry" aria-label="سال گزارش"></select><select id="rm" aria-label="ماه گزارش"></select></div><div id="rep"></div></section>
-<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه‌ی جدید" aria-label="نام بیمه‌ی جدید"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div></details></section>
+<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div></details></section>
 <input type="file" id="file" accept=".json,application/json" hidden><p id="msg" role="status"></p>
 </main>
 <button id="add" class="pri">ثبت مراجعه‌کننده</button>
 
 <dialog id="dlg">
 <label>نام<input id="fn"></label><label>نام خانوادگی<input id="ln"></label><label>کد ملی<input id="nid" inputmode="numeric" maxlength="10"></label>
-<label>نوع بیمه<select id="ins"><option>آزاد</option><option>تأمین اجتماعی</option><option>سلامت</option><option>نیروهای مسلح</option><option>سایر</option></select></label>
+<label>نوع بیمه<select id="ins"></select></label>
 <fieldset><legend>عینک قبلی</legend><label><input type="radio" name="gl" id="gl1"> دارد</label><label><input type="radio" name="gl" id="gl0"> ندارد</label><div class="sub" id="glSub" hidden><label><input type="checkbox" id="far"> دور</label><label><input type="checkbox" id="near"> نزدیک</label></div></fieldset>
 <fieldset><legend>پرونده از سیستم</legend><label><input type="radio" name="fl" id="fl1"> دارد</label><label><input type="radio" name="fl" id="fl0"> ندارد</label><div class="sub" id="flSub" hidden><label><input type="checkbox" id="nor"> عادی</label><label><input type="checkbox" id="pro"> تدریجی</label></div></fieldset>
 <label>مبلغ ویزیت (تومان)<select id="fee"></select></label>
+<fieldset><legend>نوع پرداخت</legend><label><input type="radio" name="pay" id="cash"> نقدی</label><label><input type="radio" name="pay" id="pos"> دستگاه پوز</label></fieldset>
 <p id="err" class="del" role="alert"></p><div class="row"><button class="pri" id="save">ذخیره</button><button id="cancel">انصراف</button><button id="del" class="del">حذف</button></div>
 </dialog>
 
@@ -117,17 +118,20 @@ opts($('sy'),years);opts($('ry'),years);opts($('sm'),months);opts($('rm'),[[0,'�
 opts($('sd'),Array.from({length:31},(_,i)=>[i+1,fa(i+1)]));
 day.setHours(12,0,0,0);[$('ry').value,$('rm').value]=parts(day);
 let extra=[];try{extra=JSON.parse(localStorage.getItem('nobat-ins'))||[]}catch(e){}
-const BASE=['آزاد','تأمین اجتماعی','سلامت','نیروهای مسلح','سایر'];
-const insList=()=>[...new Set([...BASE,...extra,...data.map(r=>r.ins)])];
-function fillIns(sel){opts($('ins'),insList().map(n=>[n,n]));$('ins').value=sel}
-const saveIns=()=>{mark(1);try{localStorage.setItem('nobat-ins',JSON.stringify(extra))}catch(e){}};
-function drawIns(){$('insBox').replaceChildren(...insList().map(n=>{const li=document.createElement('li'),t=document.createElement('div');t.textContent=n;li.append(t);
- if(extra.includes(n)&&!data.some(r=>r.ins===n)){const b=document.createElement('button');b.textContent='حذف';b.className='del';b.onclick=()=>{extra=extra.filter(x=>x!==n);saveIns();drawIns()};li.append(b)}return li}))}
-$('addIns').onclick=()=>{const n=$('newins').value.trim();if(!n)return;if(!insList().includes(n)){extra.push(n);saveIns()}$('newins').value='';drawIns()};
+let insFee={};try{insFee=JSON.parse(localStorage.getItem('nobat-insfee'))||{}}catch(e){}
+const insList=()=>[...new Set([...extra,...data.map(r=>r.ins).filter(Boolean)])];
+function fillIns(cur){const l=[...new Set([...extra,cur].filter(Boolean))];
+ opts($('ins'),[['',extra.length?'انتخاب بیمه':'ابتدا در تنظیمات بیمه اضافه کنید'],...l.map(n=>[n,n])]);$('ins').value=cur||''}
+const saveIns=()=>{mark(1);try{localStorage.setItem('nobat-ins',JSON.stringify(extra));localStorage.setItem('nobat-insfee',JSON.stringify(insFee))}catch(e){}};
+$('ins').onchange=()=>fillFee(insFee[$('ins').value]||0);
+function drawIns(){$('insBox').replaceChildren(...extra.map(n=>{const li=document.createElement('li'),t=document.createElement('div'),b=document.createElement('button');
+ t.textContent=n+' — '+(insFee[n]?fa(insFee[n])+' تومان':'بدون هزینه');b.textContent='حذف';b.className='del';
+ b.onclick=()=>{extra=extra.filter(x=>x!==n);delete insFee[n];saveIns();drawIns()};li.append(t,b);return li}))}
+$('addIns').onclick=()=>{const n=$('newins').value.trim();if(!n)return;if(!extra.includes(n))extra.push(n);insFee[n]=num($('insfee').value);saveIns();$('newins').value=$('insfee').value='';drawIns()};
 let fees=[];try{fees=JSON.parse(localStorage.getItem('nobat-fees'))||[]}catch(e){}
 const saveFees=()=>{mark(1);try{localStorage.setItem('nobat-fees',JSON.stringify(fees))}catch(e){}};
-function fillFee(cur){const l=[...new Set([...fees,...(cur===undefined?[]:[cur])])];
- opts($('fee'),l.length?l.map(n=>[n,fa(n)]):[[0,'ابتدا در تنظیمات مبلغ اضافه کنید']]);if(cur!==undefined)$('fee').value=cur}
+function fillFee(cur){const l=[...new Set([0,...fees,...Object.values(insFee),...(cur===undefined?[]:[cur])])];
+ opts($('fee'),l.map(n=>[n,n?fa(n):'بدون هزینه']));$('fee').value=cur??0}
 function drawFees(){$('feeBox').replaceChildren(...fees.map(n=>{const li=document.createElement('li'),t=document.createElement('div'),b=document.createElement('button');
  t.textContent=fa(n)+' تومان';b.textContent='حذف';b.className='del';b.onclick=()=>{fees=fees.filter(x=>x!==n);saveFees();drawFees()};li.append(t,b);return li}))}
 $('addFee').onclick=()=>{const v=en($('newfee').value);if(!v)return;if(!fees.includes(+v)){fees.push(+v);saveFees()}$('newfee').value='';drawFees()};
@@ -151,6 +155,7 @@ function report(){
  else chart('به تفکیک ماه',MN.map((n,i)=>[n,...group(1,i+1)]));
  const count=f=>rows.filter(([r])=>f(r)).length;
  chart('نوع بیمه',insList().map(n=>[n,count(r=>r.ins===n)]).filter(x=>x[1]));
+ add('h2','نوع پرداخت');for(const p of['نقدی','پوز']){const g=rows.filter(([r])=>r.pay===p);add('p',p+': '+fa(g.length)+' مورد، '+fa(sum(g))+' تومان')}
  chart('عینک و پرونده',[['دور','far'],['نزدیک','near'],['عادی','nor'],['تدریجی','pro']].map(([l,k])=>[l,count(r=>r[k])]));
 }
 const tab=v=>{for(const[k,sec,btn]of[['d','vDay','tDay'],['r','vRep','tRep'],['s','vSet','tSet']]){$(sec).hidden=k!==v;$(btn).className=k===v?'on':''}
@@ -166,31 +171,31 @@ function draw(){
  $('list').replaceChildren(...rows.map((r,i)=>{
   const li=document.createElement('li'),n=document.createElement('b'),m=document.createElement('div'),a=document.createElement('span'),s=document.createElement('small'),f=document.createElement('span');
   n.textContent=fa(i+1);a.textContent=r.name;f.textContent=fa(r.fee);
-  s.textContent=[q&&sh(new Date(r.day+'T12:00')),r.nid&&'کد ملی: '+r.nid,r.ins,info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ');
+  s.textContent=[q&&sh(new Date(r.day+'T12:00')),r.nid&&'کد ملی: '+r.nid,r.ins,r.pay,info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ');
   m.append(a,s);li.append(n,m,f);li.tabIndex=0;li.onclick=()=>open(r);li.onkeydown=e=>{if(e.key==='Enter')open(r)};return li}));
  if(!rows.length){const li=document.createElement('li');li.textContent=q?'نامی پیدا نشد.':'برای این روز هنوز کسی ثبت نشده.';$('list').append(li)}
 }
 function open(r){edit=r;armed=0;$('del').textContent='حذف';$('del').hidden=!r;
- $('fn').value=r?(r.fn??r.name):'';$('ln').value=r?.ln||'';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?r.ins:'آزاد');fillFee(r?r.fee:undefined);
+ $('fn').value=r?(r.fn??r.name):'';$('ln').value=r?.ln||'';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);$('cash').checked=r?.pay==='نقدی';$('pos').checked=r?.pay==='پوز';fillFee(r?r.fee:undefined);
  for(const[g,a,b]of PAIRS){const h=r?has(r,g,a,b):null;$(g+'1').checked=h===true;$(g+'0').checked=h===false;$(a).checked=!!r?.[a];$(b).checked=!!r?.[b]}syncSub();$('dlg').showModal()}
 $('add').onclick=()=>open(null);$('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{const fn=$('fn').value.trim(),ln=$('ln').value.trim(),nid=en($('nid').value),name=(fn+' '+ln).trim();
  if(!name){$('err').textContent='نام یا نام خانوادگی را بنویسید.';return}
  if(nid&&nid.length!==10){$('err').textContent='کد ملی باید ۱۰ رقم باشد.';return}
  const ins=$('ins').value;
- const r=edit||{day:iso(day)};Object.assign(r,{name,fn,ln,nid,ins,fee:+$('fee').value});
+ const r=edit||{day:iso(day)};Object.assign(r,{pay:$('cash').checked?'نقدی':$('pos').checked?'پوز':'',name,fn,ln,nid,ins,fee:+$('fee').value});
  for(const[g,a,b]of PAIRS){const h=$(g+'1').checked?true:$(g+'0').checked?false:null;r[g]=h;r[a]=h===true&&$(a).checked;r[b]=h===true&&$(b).checked}if(!edit)data.push(r);$('dlg').close();draw();store()};
 $('del').onclick=()=>{if(!armed){armed=1;$('del').textContent='مطمئنید؟';return}data.splice(data.indexOf(edit),1);$('dlg').close();draw();store()};
 const move=n=>{day.setDate(day.getDate()+n);$('q').value='';draw()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>{day=new Date();$('q').value='';draw()};
 $('q').oninput=draw;
 const say=t=>$('msg').textContent=t;
-$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({records:data,ins:extra,fees})],{type:'application/json'}));
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({records:data,ins:extra,fees,insFee})],{type:'application/json'}));
  a.download='nobat-backup-'+iso(new Date())+'.json';a.click();mark(0);say('فایل پشتیبان در پوشه‌ی دانلودها ذخیره می‌شود.')};
 $('rs').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;
  try{const j=JSON.parse(await f.text()),d=Array.isArray(j)?j:j.records;if(!Array.isArray(d)||!d.every(r=>r&&typeof r.name==='string'&&typeof r.day==='string'&&typeof r.fee==='number'))throw 0;
-  extra=[...new Set([...extra,...(j.ins||[])])];fees=[...new Set([...fees,...(j.fees||[]).map(Number).filter(Boolean)])];saveIns();saveFees();
+  extra=[...new Set([...extra,...(j.ins||[])])];fees=[...new Set([...fees,...(j.fees||[]).map(Number).filter(Boolean)])];insFee={...j.insFee,...insFee};saveIns();saveFees();
   const key=r=>[r.day,r.name,r.nid||'',r.fee].join('|'),have=new Set(data.map(key)),fresh=d.filter(r=>!have.has(key(r)));
   data.push(...fresh);store();draw();drawIns();drawFees();say(fa(fresh.length)+' مورد بازیابی شد.')}catch(e){say('این فایل پشتیبان درست نیست.')}
  $('file').value=''};
