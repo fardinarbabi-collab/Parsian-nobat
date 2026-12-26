@@ -92,6 +92,7 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 </dialog>
 
 <dialog id="xdlg"><p id="xtext"></p><div class="row"><button id="xbk" class="pri">پشتیبان بگیر</button></div><div class="row"><button id="xgo">خروج بدون پشتیبان</button><button id="xno">ماندن</button></div></dialog>
+<div id="bye" hidden style="position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center"><img src="icon-192.png" alt="" width="96" height="96"><b>خدانگهدار</b><p>برای بستن کامل، دکمه‌ی برگشت گوشی را بزنید.<br>در آیفون، از پایین صفحه به بالا بکشید.</p><button id="stay">بازگشت به برنامه</button></div>
 <script>
 const $=id=>document.getElementById(id),KEY='nobat1';
 let data=[],edit=null,day=new Date(),armed=0;
@@ -197,10 +198,12 @@ $('dt').tabIndex=0;$('dt').onclick=()=>$('pick').hidden=!$('pick').hidden;$('dt'
 tab('d');
 const dirty=()=>{try{return localStorage.getItem('nobat-dirty')==='1'}catch(e){return false}};
 function askExit(){$('xtext').textContent=dirty()?'تغییرات جدید پشتیبان ندارند. قبل از خروج پشتیبان می‌گیرید؟':'می‌خواهید خارج شوید؟ می‌توانید دوباره پشتیبان بگیرید.';if(!$('xdlg').open)$('xdlg').showModal()}
-const leave=()=>{window.close();$('xtext').textContent='حالا می‌توانید برنامه را ببندید.'};
+let leaving=false;
+const leave=()=>{leaving=true;$('xdlg').close();$('bye').hidden=false;history.back();window.close()};
+$('stay').onclick=()=>{leaving=false;$('bye').hidden=true;history.pushState({},'')};
 $('exit').onclick=askExit;$('xno').onclick=()=>$('xdlg').close();$('xgo').onclick=leave;$('xbk').onclick=()=>{$('bk').onclick();leave()};
-history.pushState({},'');addEventListener('popstate',()=>{history.pushState({},'');askExit()});
-addEventListener('beforeunload',e=>{if(dirty())e.preventDefault()});
+history.pushState({},'');addEventListener('popstate',()=>{if(leaving)return;history.pushState({},'');askExit()});
+addEventListener('beforeunload',e=>{if(dirty()&&!leaving)e.preventDefault()});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();
 draw();
 </script></body></html>
