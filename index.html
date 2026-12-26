@@ -83,8 +83,11 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 #save{flex:2!important}
 *{-webkit-tap-highlight-color:transparent}
 *:focus,*:focus-visible{outline:none!important}
+#payBox>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}#dlg #payBox>div label{display:flex;align-items:center;justify-content:center;min-height:44px;margin:0;border:1px solid var(--line);border-radius:12px;color:var(--ink)}#dlg #payBox>div label:has(input:checked){background:var(--pen);color:var(--on)}
+#vSet label{display:block;margin:10px 0}#vSet input[type=checkbox]{width:auto;min-height:0}
+em{font-style:normal;font-size:12px;background:#0e9aa7;color:#fff;border-radius:8px;padding:1px 8px;margin-inline-start:6px;font-weight:400}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۸</small></div><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۹</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
@@ -93,9 +96,10 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 <div class="sum"><span id="cnt"></span><span id="tot"></span></div>
 <ol id="list"></ol></section>
 <section id="vRep" hidden><div class="sel"><select id="ry" aria-label="سال گزارش"></select><select id="rm" aria-label="ماه گزارش"></select></div><div id="rep"></div></section>
-<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div></details><details name="set"><summary>درباره ما</summary><p><b>عینک پارسیان</b><br>این برنامه برای ثبت و مدیریت آسان مراجعه‌کنندگان عینک پارسیان طراحی شده است.</p><p>طراحی و ساخت: فردین اربابی<br>نشانی: گرگان، خیابان ولیعصر، عدالت ۱۰<br>تلفن: <a href="tel:01732227667">۰۱۷۳۲۲۲۷۶۶۷</a><br>اینستاگرام: <a href="https://instagram.com/parsian_optic" target="_blank" rel="noopener"><bdi>parsian_optic</bdi></a></p></details>
+<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div><div class="row"><button id="bale" class="pri">ارسال پشتیبان در بله</button></div><label>یادآور پشتیبان<select id="every"><option value="2">هر ۲ روز</option><option value="7">هر هفته</option><option value="0">خاموش</option></select></label></details><details name="set"><summary>نوع پرداخت</summary><div class="row"><input id="newpay" placeholder="مثلاً چک" aria-label="نوع پرداخت جدید"><button id="addPay" class="pri" style="flex:none">افزودن</button></div><ol id="payList"></ol></details><details name="set"><summary>ظاهر</summary><label><input type="checkbox" id="dark"> حالت تاریک</label><label><input type="checkbox" id="big"> نوشته‌ی درشت</label></details>
+<details name="set"><summary>درباره ما</summary><p><b>عینک پارسیان</b><br>این برنامه برای ثبت و مدیریت آسان مراجعه‌کنندگان عینک پارسیان طراحی شده است.</p><p>طراحی و ساخت: فردین اربابی<br>نشانی: گرگان، خیابان ولیعصر، عدالت ۱۰<br>تلفن: <a href="tel:01732227667">۰۱۷۳۲۲۲۷۶۶۷</a><br>اینستاگرام: <a href="https://instagram.com/parsian_optic" target="_blank" rel="noopener"><bdi>parsian_optic</bdi></a></p></details>
 </section>
-<input type="file" id="file" accept=".json,application/json" hidden><p id="msg" role="status"></p>
+<input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden><p id="msg" role="status"></p>
 </main>
 <button id="add" class="pri">ثبت مراجعه‌کننده</button>
 
@@ -103,14 +107,15 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 <label>نام<input id="fn"></label><label>نام خانوادگی<input id="ln"></label></div><label>کد ملی<input id="nid" inputmode="numeric" maxlength="10"></label>
 </div><div class="card"><label>نوع بیمه<select id="ins"></select></label>
 <label>مبلغ ویزیت (تومان)<select id="fee"></select></label>
-<fieldset id="payBox"><legend>نوع پرداخت</legend><label><input type="radio" name="pay" id="cash"> نقدی</label><label><input type="radio" name="pay" id="pos"> دستگاه پوز</label></fieldset>
+<fieldset id="payBox"><legend>نوع پرداخت</legend><div id="pays"></div></fieldset>
 </div><div class="card"><fieldset><legend>عینک قبلی</legend><label><input type="radio" name="gl" id="gl1"> دارد</label><label><input type="radio" name="gl" id="gl0"> ندارد</label><div class="sub" id="glSub" hidden><label><input type="checkbox" id="far"> دور</label><label><input type="checkbox" id="near"> نزدیک</label></div></fieldset>
 <fieldset><legend>پرونده از سیستم</legend><label><input type="radio" name="fl" id="fl1"> دارد</label><label><input type="radio" name="fl" id="fl0"> ندارد</label><div class="sub" id="flSub" hidden><label><input type="checkbox" id="nor"> عادی</label><label><input type="checkbox" id="pro"> تدریجی</label></div></fieldset>
-</div><p id="err" class="del" role="alert"></p><div class="row foot"><button class="pri" id="save">ذخیره</button><button id="cancel">انصراف</button><button id="del" class="del">حذف</button></div>
+</div><p id="err" class="del" role="alert"></p><div class="row foot"><button class="pri" id="save">ذخیره</button><button id="savenext">ذخیره و بعدی</button><button id="cancel">انصراف</button><button id="del" class="del">حذف</button></div>
 </dialog>
 
 <dialog id="xdlg"><p id="xtext"></p><div class="row"><button id="xbk" class="pri">پشتیبان بگیر</button></div><div class="row"><button id="xgo">خروج بدون پشتیبان</button><button id="xno">ماندن</button></div></dialog>
 <div id="bye" hidden style="position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center"><img src="icon-192.png" alt="" width="96" height="96"><b>خدانگهدار</b><p>برای بستن کامل، دکمه‌ی برگشت گوشی را بزنید.<br>در آیفون، از پایین صفحه به بالا بکشید.</p><button id="stay">بازگشت به برنامه</button></div>
+<dialog id="due"><p><b>⚠️ پشتیبان نگرفتید!</b><br>برای ادامه، از اطلاعات پشتیبان بگیرید.</p><div class="row"><button id="dueFile" class="pri">ذخیره‌ی فایل</button><button id="dueBale">ارسال در بله</button></div></dialog>
 <script>
 const $=id=>document.getElementById(id),KEY='nobat1';
 let data=[],edit=null,day=new Date(),armed=0;
@@ -174,7 +179,7 @@ function report(){
  else chart('به تفکیک ماه',MN.map((n,i)=>[n,...group(1,i+1)]));
  const count=f=>rows.filter(([r])=>f(r)).length;
  chart('نوع بیمه',insList().map(n=>[n,count(r=>r.ins===n)]).filter(x=>x[1]));
- add('h2','نوع پرداخت');for(const p of['نقدی','پوز']){const g=rows.filter(([r])=>r.pay===p);add('p',p+': '+fa(g.length)+' مورد، '+fa(sum(g))+' تومان')}
+ add('h2','نوع پرداخت');for(const p of[...new Set([...pays,...rows.map(([r])=>r.pay).filter(Boolean)])]){const g=rows.filter(([r])=>r.pay===p);add('p',p+': '+fa(g.length)+' مورد، '+fa(sum(g))+' تومان')}
  chart('عینک و پرونده',[['دور','far'],['نزدیک','near'],['عادی','nor'],['تدریجی','pro']].map(([l,k])=>[l,count(r=>r[k])]));
 }
 const tab=v=>{for(const[k,sec,btn]of[['d','vDay','tDay'],['r','vRep','tRep'],['s','vSet','tSet']]){$(sec).hidden=k!==v;$(btn).className=k===v?'on':''}
@@ -191,30 +196,30 @@ function draw(){
   const li=document.createElement('li'),n=document.createElement('b'),m=document.createElement('div'),a=document.createElement('span'),s=document.createElement('small'),f=document.createElement('span');
   n.textContent=fa(i+1);a.textContent=r.name;f.textContent=fa(r.fee);
   s.textContent=[q&&sh(new Date(r.day+'T12:00')),r.nid&&'کد ملی: '+r.nid,r.ins,r.pay,info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ');
-  m.append(a,s);li.append(n,m,f);li.tabIndex=0;li.onclick=()=>open(r);li.onkeydown=e=>{if(e.key==='Enter')open(r)};return li}));
+  if(data.some(x=>x!==r&&x.day<r.day&&(r.nid?x.nid===r.nid:norm(x.name)===norm(r.name)))){const b=document.createElement('em');b.textContent='مراجعه‌ی قبلی';a.append(b)}m.append(a,s);li.append(n,m,f);li.tabIndex=0;li.onclick=()=>open(r);li.onkeydown=e=>{if(e.key==='Enter')open(r)};return li}));
  if(!rows.length){const li=document.createElement('li');li.textContent=q?'نامی پیدا نشد.':'برای این روز هنوز کسی ثبت نشده.';$('list').append(li)}
 }
 function open(r){edit=r;armed=0;$('del').textContent='حذف';$('del').hidden=!r;
- $('fn').value=r?(r.fn??r.name):'';$('ln').value=r?.ln||'';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);syncPay();$('ftitle').textContent=r?'ویرایش مراجعه‌کننده':'مراجعه‌کننده‌ی جدید';$('cash').checked=r?.pay==='نقدی';$('pos').checked=r?.pay==='پوز';fillFee(r?r.fee:undefined);
+ $('fn').value=r?(r.fn??r.name):'';$('ln').value=r?.ln||'';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);syncPay();$('ftitle').textContent=r?'ویرایش مراجعه‌کننده':'مراجعه‌کننده‌ی جدید';fillPay(r?.pay);$('savenext').hidden=!!r;fillFee(r?r.fee:undefined);
  for(const[g,a,b]of PAIRS){const h=r?has(r,g,a,b):null;$(g+'1').checked=h===true;$(g+'0').checked=h===false;$(a).checked=!!r?.[a];$(b).checked=!!r?.[b]}syncSub();$('dlg').showModal()}
 $('add').onclick=()=>open(null);$('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{const fn=$('fn').value.trim(),ln=$('ln').value.trim(),nid=en($('nid').value),name=(fn+' '+ln).trim();
  if(!name){$('err').textContent='نام یا نام خانوادگی را بنویسید.';return}
  if(nid&&nid.length!==10){$('err').textContent='کد ملی باید ۱۰ رقم باشد.';return}
  const ins=$('ins').value;
- const r=edit||{day:iso(day)};Object.assign(r,{pay:!+$('fee').value?'':$('cash').checked?'نقدی':$('pos').checked?'پوز':'',name,fn,ln,nid,ins,fee:+$('fee').value});
+ const r=edit||{day:iso(day)};Object.assign(r,{pay:!+$('fee').value?'':document.querySelector('[name=pay]:checked')?.value||'',name,fn,ln,nid,ins,fee:+$('fee').value});
  for(const[g,a,b]of PAIRS){const h=$(g+'1').checked?true:$(g+'0').checked?false:null;r[g]=h;r[a]=h===true&&$(a).checked;r[b]=h===true&&$(b).checked}if(!edit)data.push(r);$('dlg').close();draw();store()};
 $('del').onclick=()=>{if(!armed){armed=1;$('del').textContent='مطمئنید؟';return}data.splice(data.indexOf(edit),1);$('dlg').close();draw();store()};
 const move=n=>{day.setDate(day.getDate()+n);$('q').value='';draw()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>{day=new Date();$('q').value='';draw()};
 $('q').oninput=draw;
 const say=t=>$('msg').textContent=t;
-$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({records:data,ins:extra,fees,insFee})],{type:'application/json'}));
- a.download='nobat-backup-'+iso(new Date())+'.json';a.click();mark(0);say('فایل پشتیبان در پوشه‌ی دانلودها ذخیره می‌شود.')};
+$('bk').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([payload()],{type:'application/json'}));
+ a.download='nobat-backup-'+iso(new Date())+'.json';a.click();done();say('فایل پشتیبان در پوشه‌ی دانلودها ذخیره می‌شود.')};
 $('rs').onclick=()=>$('file').click();
 $('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;
  try{const j=JSON.parse(await f.text()),d=Array.isArray(j)?j:j.records;if(!Array.isArray(d)||!d.every(r=>r&&typeof r.name==='string'&&typeof r.day==='string'&&typeof r.fee==='number'))throw 0;
-  extra=[...new Set([...extra,...(j.ins||[])])];fees=[...new Set([...fees,...(j.fees||[]).map(Number).filter(Boolean)])];insFee={...j.insFee,...insFee};saveIns();saveFees();
+  extra=[...new Set([...extra,...(j.ins||[])])];fees=[...new Set([...fees,...(j.fees||[]).map(Number).filter(Boolean)])];insFee={...j.insFee,...insFee};pays=[...new Set([...pays,...(j.pays||[])])];put('nobat-pays',JSON.stringify(pays));saveIns();saveFees();
   const key=r=>[r.day,r.name,r.nid||'',r.fee].join('|'),have=new Set(data.map(key)),fresh=d.filter(r=>!have.has(key(r)));
   data.push(...fresh);store();draw();drawIns();drawFees();say(fa(fresh.length)+' مورد بازیابی شد.')}catch(e){say('این فایل پشتیبان درست نیست.')}
  $('file').value=''};
@@ -228,6 +233,30 @@ $('stay').onclick=()=>{leaving=false;$('bye').hidden=true;history.pushState({},'
 $('exit').onclick=askExit;$('xno').onclick=()=>$('xdlg').close();$('xgo').onclick=leave;$('xbk').onclick=()=>{$('bk').onclick();leave()};
 history.pushState({},'');addEventListener('popstate',()=>{if(leaving)return;history.pushState({},'');askExit()});
 addEventListener('beforeunload',e=>{if(dirty()&&!leaving)e.preventDefault()});
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+var pays;try{pays=JSON.parse(get('nobat-pays'))}catch(e){}pays=pays||['نقدی','پوز','کارت‌به‌کارت'];
+function fillPay(cur){$('pays').replaceChildren(...[...new Set([...pays,cur].filter(Boolean))].map(p=>{const l=document.createElement('label'),i=document.createElement('input');i.type='radio';i.name='pay';i.value=p;i.checked=p===cur;l.append(i,p==='پوز'?'دستگاه پوز':p);return l}))}
+function drawPays(){$('payList').replaceChildren(...pays.map(p=>{const li=document.createElement('li'),t=document.createElement('div'),b=document.createElement('button');t.textContent=p==='پوز'?'دستگاه پوز':p;b.textContent='حذف';b.className='del';
+ b.onclick=()=>{pays=pays.filter(x=>x!==p);put('nobat-pays',JSON.stringify(pays));drawPays()};li.append(t,b);return li}))}
+$('addPay').onclick=()=>{const p=$('newpay').value.trim();if(p&&!pays.includes(p)){pays.push(p);put('nobat-pays',JSON.stringify(pays))}$('newpay').value='';drawPays()};drawPays();
+$('savenext').onclick=()=>{$('save').onclick();if(!$('dlg').open)open(null)};
+function look(){const t=get('nobat-theme'),d=t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches,big=get('nobat-big')==='1';
+ if(t)document.documentElement.dataset.theme=t;$('dark').checked=d;$('theme').textContent=d?'☀️':'🌙';$('big').checked=big;document.body.style.zoom=big?1.18:1}
+const setDark=d=>{put('nobat-theme',d?'dark':'light');look()};
+$('theme').onclick=()=>setDark(!$('dark').checked);$('dark').onchange=()=>setDark($('dark').checked);
+$('big').onchange=()=>{put('nobat-big',$('big').checked?'1':'0');look()};look();
+const payload=()=>JSON.stringify({records:data,ins:extra,fees,insFee,pays});
+if(!get('nobat-last'))put('nobat-last',Date.now());
+$('every').value=get('nobat-every')??'2';
+function checkDue(){const n=+$('every').value;if(n&&data.length&&Date.now()-get('nobat-last')>=n*864e5&&!$('due').open)$('due').showModal()}
+function done(){mark(0);put('nobat-last',Date.now());if($('due').open)$('due').close()}
+async function share(){const file=new File([payload()],'nobat-backup-'+iso(new Date())+'.txt',{type:'text/plain'});
+ if(!navigator.canShare?.({files:[file]})){$('bk').onclick();return}
+ try{await navigator.share({files:[file]});done();say('پشتیبان ارسال شد.')}catch(e){}}
+$('bale').onclick=$('dueBale').onclick=share;$('dueFile').onclick=()=>$('bk').onclick();
+$('due').oncancel=e=>e.preventDefault();
+$('every').onchange=()=>{put('nobat-every',$('every').value);checkDue()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDue()});checkDue();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();
 draw();
 </script></body></html>
