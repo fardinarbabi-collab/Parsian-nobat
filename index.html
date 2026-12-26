@@ -78,12 +78,13 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 #dlg fieldset>label+label,#dlg .sub label+label{margin-inline-start:8px}
 #dlg fieldset input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 #dlg label:has(input:checked){background:var(--pen);border-color:var(--pen);color:var(--on)}
-#dlg label:has(input:focus-visible){outline:3px solid #0e9aa7}
 #dlg .sub{border:0;margin-top:8px}
 #dlg .foot{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));margin:0}
 #save{flex:2!important}
+*{-webkit-tap-highlight-color:transparent}
+*:focus,*:focus-visible{outline:none!important}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۷</small></div><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۸</small></div><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
@@ -92,7 +93,8 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 <div class="sum"><span id="cnt"></span><span id="tot"></span></div>
 <ol id="list"></ol></section>
 <section id="vRep" hidden><div class="sel"><select id="ry" aria-label="سال گزارش"></select><select id="rm" aria-label="ماه گزارش"></select></div><div id="rep"></div></section>
-<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div></details></section>
+<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div></details><details name="set"><summary>درباره ما</summary><p><b>عینک پارسیان</b><br>این برنامه برای ثبت و مدیریت آسان مراجعه‌کنندگان عینک پارسیان طراحی شده است.</p><p>طراحی و ساخت: فردین اربابی<br>نشانی: گرگان، خیابان ولیعصر، عدالت ۱۰<br>تلفن: <a href="tel:01732227667">۰۱۷۳۲۲۲۷۶۶۷</a><br>اینستاگرام: <a href="https://instagram.com/parsian_optic" target="_blank" rel="noopener"><bdi>parsian_optic</bdi></a></p></details>
+</section>
 <input type="file" id="file" accept=".json,application/json" hidden><p id="msg" role="status"></p>
 </main>
 <button id="add" class="pri">ثبت مراجعه‌کننده</button>
