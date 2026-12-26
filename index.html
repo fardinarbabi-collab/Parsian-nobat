@@ -67,8 +67,23 @@ h2{margin-top:22px}dialog{border-radius:18px;padding:18px}dialog::backdrop{backg
 #vSet summary{padding:14px 0;font-weight:700;cursor:pointer}
 #vSet li{box-shadow:none;border:1px solid var(--line)}
 fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
+
+#dlg{width:100%;max-width:560px;height:100%;max-height:100%;margin:auto;border:0;border-radius:0;padding:14px 14px 0}
+#dlg h3{margin:0 0 10px;font-size:18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 12px;margin-bottom:10px}
+.two{display:flex;gap:8px}.two label{flex:1;min-width:0}
+#dlg label{font-size:14px;color:var(--mute);margin:6px 0}#dlg input,#dlg select{font-size:16px;color:var(--ink);background:var(--bg)}
+#dlg fieldset{border:0;padding:0;margin:8px 0}#dlg legend{font-weight:700;font-size:14px;padding:0;margin-bottom:4px}
+#dlg fieldset>label,#dlg .sub label{display:inline-flex;align-items:center;justify-content:center;width:calc(50% - 4px);margin:0 0 0 0;min-height:44px;border:1px solid var(--line);border-radius:12px;cursor:pointer;color:var(--ink)}
+#dlg fieldset>label+label,#dlg .sub label+label{margin-inline-start:8px}
+#dlg fieldset input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+#dlg label:has(input:checked){background:var(--pen);border-color:var(--pen);color:var(--on)}
+#dlg label:has(input:focus-visible){outline:3px solid #0e9aa7}
+#dlg .sub{border:0;margin-top:8px}
+#dlg .foot{position:sticky;bottom:0;background:var(--bg);padding:8px 0 calc(12px + env(safe-area-inset-bottom,0px));margin:0}
+#save{flex:2!important}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۶</small></div><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۷</small></div><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
@@ -82,14 +97,14 @@ fieldset label{margin-inline-end:8px}.sub{border-top:1px dashed var(--line)}
 </main>
 <button id="add" class="pri">ثبت مراجعه‌کننده</button>
 
-<dialog id="dlg">
-<label>نام<input id="fn"></label><label>نام خانوادگی<input id="ln"></label><label>کد ملی<input id="nid" inputmode="numeric" maxlength="10"></label>
-<label>نوع بیمه<select id="ins"></select></label>
-<fieldset><legend>عینک قبلی</legend><label><input type="radio" name="gl" id="gl1"> دارد</label><label><input type="radio" name="gl" id="gl0"> ندارد</label><div class="sub" id="glSub" hidden><label><input type="checkbox" id="far"> دور</label><label><input type="checkbox" id="near"> نزدیک</label></div></fieldset>
-<fieldset><legend>پرونده از سیستم</legend><label><input type="radio" name="fl" id="fl1"> دارد</label><label><input type="radio" name="fl" id="fl0"> ندارد</label><div class="sub" id="flSub" hidden><label><input type="checkbox" id="nor"> عادی</label><label><input type="checkbox" id="pro"> تدریجی</label></div></fieldset>
+<dialog id="dlg"><h3 id="ftitle"></h3><div class="card"><div class="two">
+<label>نام<input id="fn"></label><label>نام خانوادگی<input id="ln"></label></div><label>کد ملی<input id="nid" inputmode="numeric" maxlength="10"></label>
+</div><div class="card"><label>نوع بیمه<select id="ins"></select></label>
 <label>مبلغ ویزیت (تومان)<select id="fee"></select></label>
-<fieldset><legend>نوع پرداخت</legend><label><input type="radio" name="pay" id="cash"> نقدی</label><label><input type="radio" name="pay" id="pos"> دستگاه پوز</label></fieldset>
-<p id="err" class="del" role="alert"></p><div class="row"><button class="pri" id="save">ذخیره</button><button id="cancel">انصراف</button><button id="del" class="del">حذف</button></div>
+<fieldset id="payBox"><legend>نوع پرداخت</legend><label><input type="radio" name="pay" id="cash"> نقدی</label><label><input type="radio" name="pay" id="pos"> دستگاه پوز</label></fieldset>
+</div><div class="card"><fieldset><legend>عینک قبلی</legend><label><input type="radio" name="gl" id="gl1"> دارد</label><label><input type="radio" name="gl" id="gl0"> ندارد</label><div class="sub" id="glSub" hidden><label><input type="checkbox" id="far"> دور</label><label><input type="checkbox" id="near"> نزدیک</label></div></fieldset>
+<fieldset><legend>پرونده از سیستم</legend><label><input type="radio" name="fl" id="fl1"> دارد</label><label><input type="radio" name="fl" id="fl0"> ندارد</label><div class="sub" id="flSub" hidden><label><input type="checkbox" id="nor"> عادی</label><label><input type="checkbox" id="pro"> تدریجی</label></div></fieldset>
+</div><p id="err" class="del" role="alert"></p><div class="row foot"><button class="pri" id="save">ذخیره</button><button id="cancel">انصراف</button><button id="del" class="del">حذف</button></div>
 </dialog>
 
 <dialog id="xdlg"><p id="xtext"></p><div class="row"><button id="xbk" class="pri">پشتیبان بگیر</button></div><div class="row"><button id="xgo">خروج بدون پشتیبان</button><button id="xno">ماندن</button></div></dialog>
@@ -119,11 +134,13 @@ opts($('sd'),Array.from({length:31},(_,i)=>[i+1,fa(i+1)]));
 day.setHours(12,0,0,0);[$('ry').value,$('rm').value]=parts(day);
 let extra=[];try{extra=JSON.parse(localStorage.getItem('nobat-ins'))||[]}catch(e){}
 let insFee={};try{insFee=JSON.parse(localStorage.getItem('nobat-insfee'))||{}}catch(e){}
-const insList=()=>[...new Set([...extra,...data.map(r=>r.ins).filter(Boolean)])];
-function fillIns(cur){const l=[...new Set([...extra,cur].filter(Boolean))];
- opts($('ins'),[['',extra.length?'انتخاب بیمه':'ابتدا در تنظیمات بیمه اضافه کنید'],...l.map(n=>[n,n])]);$('ins').value=cur||''}
+const insList=()=>[...new Set(['بیمه ندارد',...extra,...data.map(r=>r.ins).filter(Boolean)])];
+function fillIns(cur){const l=[...new Set([...extra,cur].filter(x=>x&&x!=='بیمه ندارد'))];
+ opts($('ins'),[['','انتخاب بیمه'],['بیمه ندارد','بیمه ندارد'],...l.map(n=>[n,n])]);$('ins').value=cur||''}
 const saveIns=()=>{mark(1);try{localStorage.setItem('nobat-ins',JSON.stringify(extra));localStorage.setItem('nobat-insfee',JSON.stringify(insFee))}catch(e){}};
-$('ins').onchange=()=>fillFee(insFee[$('ins').value]||0);
+const syncPay=()=>{$('payBox').hidden=!+$('fee').value};
+$('ins').onchange=()=>{const v=$('ins').value;fillFee(v==='بیمه ندارد'?fees[fees.length-1]||0:insFee[v]||0);syncPay()};
+$('fee').onchange=syncPay;
 function drawIns(){$('insBox').replaceChildren(...extra.map(n=>{const li=document.createElement('li'),t=document.createElement('div'),b=document.createElement('button');
  t.textContent=n+' — '+(insFee[n]?fa(insFee[n])+' تومان':'بدون هزینه');b.textContent='حذف';b.className='del';
  b.onclick=()=>{extra=extra.filter(x=>x!==n);delete insFee[n];saveIns();drawIns()};li.append(t,b);return li}))}
@@ -176,14 +193,14 @@ function draw(){
  if(!rows.length){const li=document.createElement('li');li.textContent=q?'نامی پیدا نشد.':'برای این روز هنوز کسی ثبت نشده.';$('list').append(li)}
 }
 function open(r){edit=r;armed=0;$('del').textContent='حذف';$('del').hidden=!r;
- $('fn').value=r?(r.fn??r.name):'';$('ln').value=r?.ln||'';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);$('cash').checked=r?.pay==='نقدی';$('pos').checked=r?.pay==='پوز';fillFee(r?r.fee:undefined);
+ $('fn').value=r?(r.fn??r.name):'';$('ln').value=r?.ln||'';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);syncPay();$('ftitle').textContent=r?'ویرایش مراجعه‌کننده':'مراجعه‌کننده‌ی جدید';$('cash').checked=r?.pay==='نقدی';$('pos').checked=r?.pay==='پوز';fillFee(r?r.fee:undefined);
  for(const[g,a,b]of PAIRS){const h=r?has(r,g,a,b):null;$(g+'1').checked=h===true;$(g+'0').checked=h===false;$(a).checked=!!r?.[a];$(b).checked=!!r?.[b]}syncSub();$('dlg').showModal()}
 $('add').onclick=()=>open(null);$('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{const fn=$('fn').value.trim(),ln=$('ln').value.trim(),nid=en($('nid').value),name=(fn+' '+ln).trim();
  if(!name){$('err').textContent='نام یا نام خانوادگی را بنویسید.';return}
  if(nid&&nid.length!==10){$('err').textContent='کد ملی باید ۱۰ رقم باشد.';return}
  const ins=$('ins').value;
- const r=edit||{day:iso(day)};Object.assign(r,{pay:$('cash').checked?'نقدی':$('pos').checked?'پوز':'',name,fn,ln,nid,ins,fee:+$('fee').value});
+ const r=edit||{day:iso(day)};Object.assign(r,{pay:!+$('fee').value?'':$('cash').checked?'نقدی':$('pos').checked?'پوز':'',name,fn,ln,nid,ins,fee:+$('fee').value});
  for(const[g,a,b]of PAIRS){const h=$(g+'1').checked?true:$(g+'0').checked?false:null;r[g]=h;r[a]=h===true&&$(a).checked;r[b]=h===true&&$(b).checked}if(!edit)data.push(r);$('dlg').close();draw();store()};
 $('del').onclick=()=>{if(!armed){armed=1;$('del').textContent='مطمئنید؟';return}data.splice(data.indexOf(edit),1);$('dlg').close();draw();store()};
 const move=n=>{day.setDate(day.getDate()+n);$('q').value='';draw()};
