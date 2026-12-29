@@ -3,6 +3,7 @@
 <title>نوبت‌دهی عینک پارسیان</title>
 <meta name="claude:search" content="دفتر نوبت‌دهی روزانه برای ثبت مراجعه‌کننده، بیمه، عینک قبلی، نوع پرونده و مبلغ ویزیت. با تاریخ شمسی، جستجو و پشتیبان‌گیری.">
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1f4fa8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Vazirmatn:wght@400;500;700&display=swap">
 <style>
 :root{--bg:#e9edf1;--paper:#fff;--ink:#17222e;--mute:#5f6b78;--line:#c9d0d8;--pen:#1f4fa8;--on:#fff;--red:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#12171d;--paper:#1b222b;--ink:#e8edf3;--mute:#9aa6b3;--line:#35404d;--pen:#8ab0f5;--on:#0e1622;--red:#ff8a80}}
@@ -114,8 +115,30 @@ body{font-size:clamp(16px,calc(11px + .9vw),21px)}
 .tb td.nm{text-align:start;overflow-wrap:anywhere}.tb small{display:block;font-size:12px;opacity:.7}.tb .n{width:34px}.tb .t{width:58px}
 .tb .mark{display:block;width:100%;min-height:38px;padding:0;border:1px solid var(--c);border-radius:10px;color:var(--c);background:none;font:inherit;line-height:36px}.tb .mark.on{background:var(--c);color:#fff}
 .s0{--c:#b45309}.s1{--c:#2563eb}.s2{--c:#15803d}
+
+/* نسخه‌ی ۱۵: ظاهر */
+:root{--bg:#eef3f6;--paper:#fff;--ink:#102a43;--line:#d6e0e8;--pen:#135e96;--on:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1622;--paper:#132435;--ink:#e6eef5;--line:#27405a;--pen:#7cc0ee;--on:#0b1622}}
+:root[data-theme=dark]{--bg:#0b1622;--paper:#132435;--ink:#e6eef5;--line:#27405a;--pen:#7cc0ee;--on:#0b1622}
+body{font-family:Vazirmatn,Tahoma,sans-serif}
+.top,.hero{position:relative;overflow:hidden;color:#fff;background:#102a43;border-radius:0 0 28px 28px}
+/* دایره‌های لنز */
+.top::after,.hero::after{content:"";position:absolute;left:-50px;top:-60px;width:220px;height:220px;border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,#0000 0 21px,#7fd8da2e 22px 23px)}
+.top div,.hero span{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400;font-size:26px}.top small,.hero small{font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px;color:#b8d8e8}
+.top button,.hero button{position:relative;z-index:1}
+h2,h3,#wd{font-family:Lalezar,Vazirmatn,sans-serif;font-weight:400}
+header{box-shadow:0 6px 20px #102a4312}#wd{font-size:24px!important}
+.sum span{border:0!important;border-inline-start:4px solid #0f8b8d!important;text-align:start;box-shadow:0 4px 14px #102a430f}
+input,select{border-color:var(--line)}
+#add,.pri{background:#0f6f78;border-color:#0f6f78;color:#fff}#add{box-shadow:0 8px 22px #0f6f7855;font-weight:700}
+button{cursor:pointer;transition:transform .1s}button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #0f8b8d!important;outline-offset:2px}
+.tb th{font-weight:500}.tb td{border-block:1px solid var(--line);padding-block:11px}
+.tb td:first-child{border-inline-start:1px solid var(--line);border-start-start-radius:14px;border-end-start-radius:14px;font:22px Lalezar,Vazirmatn,sans-serif;color:var(--pen)}
+.tb td:last-child{border-inline-end:1px solid var(--line);border-start-end-radius:14px;border-end-end-radius:14px}
+.tb .nm{font-weight:700}.tb small{font-weight:400}.tb .mark{border-width:1.5px;border-radius:50%;width:38px;height:38px;margin:auto}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۴</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۵</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
