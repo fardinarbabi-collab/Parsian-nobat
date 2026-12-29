@@ -38,9 +38,11 @@ button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{o
 .tb .nm{font-weight:700}.tb small{font-weight:400}.tb .mark{border-width:1.5px;border-radius:50%;width:38px;height:38px;margin:auto}
 header.hero{margin:0 -12px 14px;padding:20px 16px}header.hero small{display:block;opacity:1}#out{background:#ffffff1f;color:#fff;border-color:#ffffff66}#login{background:var(--paper);padding:20px;border-radius:18px}#go{background:#0f6f78;color:#fff;border:0}
 #toast{position:fixed;inset:auto;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);margin:0;border:0;border-radius:30px;padding:10px 22px;background:#0f6f78;color:#fff;font:700 15px Vazirmatn,Tahoma,sans-serif;box-shadow:0 6px 20px #0004;width:max-content;max-width:90vw;pointer-events:none}
-.tb .n{width:52px}.tb td:first-child{font-size:28px!important;background:#135e96;color:#fff}#date{font-size:18px!important;font-weight:700;color:#fff!important}#days{width:100%;min-height:50px;font:inherit;font-weight:700;border-radius:14px;padding:6px 12px;background:var(--paper);color:var(--ink);border:1px solid #135e96;margin-bottom:8px}</style></head><body><header class="hero"><span>پنل بینایی‌سنج<small id="date"></small></span><button id="out" hidden>خروج</button></header>
+.tb .n{width:52px}.tb td:first-child{font-size:28px!important;background:#135e96;color:#fff}#date{font-size:18px!important;font-weight:700;color:#fff!important}#days{width:100%;min-height:50px;font:inherit;font-weight:700;border-radius:14px;padding:6px 12px;background:var(--paper);color:var(--ink);border:1px solid #135e96;margin-bottom:8px}#bell{width:100%;margin-bottom:8px}#count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;margin-bottom:8px}#count div{background:var(--paper);border-radius:12px;border-bottom:4px solid var(--c,#135e96);padding:4px}#count b{display:block;font:28px Lalezar,Vazirmatn,sans-serif}#count small{font-size:12px}
+.file{display:inline-block;background:#0f8b8d;color:#fff;border-radius:8px;padding:1px 8px;font-size:12px;font-weight:400;margin-top:4px}
+#news{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:10px;right:10px;max-width:520px;margin:auto;z-index:5;display:grid;gap:6px}#news button{background:#102a43;color:#fff;border:2px solid #7fd8da;font-weight:700;box-shadow:0 8px 24px #0005}</style></head><body><header class="hero"><span>پنل بینایی‌سنج<small id="date"></small></span><button id="out" hidden>خروج</button></header>
 <div id="login"><input id="pw" type="password" placeholder="رمز بینایی‌سنج" aria-label="رمز"><button id="go">ورود</button></div>
-<select id="days" aria-label="تاریخ" hidden></select><p id="msg" role="status"></p><div id="cols"></div>
+<button id="bell" hidden>🔔 فعال‌کردن اعلان</button><div id="count"></div><select id="days" aria-label="تاریخ" hidden></select><p id="msg" role="status"></p><div id="cols"></div>
 <script>
 // حالت آزمایشی روی گیت‌هاب: به‌جای سرور، حافظه‌ی همین مرورگر
 if(location.hostname.endsWith('github.io')){const real=window.fetch.bind(window);window.fetch=async(u,o)=>{if(u!=='api.php')return real(u,o);
@@ -54,7 +56,14 @@ let pass='',busy=false,sel='';try{pass=localStorage.getItem('doc-pass')||''}catc
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
 function toast(t){const e=document.getElementById('toast');e.textContent=t;try{if(e.matches(':popover-open'))e.hidePopover();e.showPopover()}catch(x){}clearTimeout(e.t);e.t=setTimeout(()=>{try{e.hidePopover()}catch(x){}},1800)}
-function logout(m){pass='';try{localStorage.removeItem('doc-pass')}catch(e){}$('login').hidden=false;$('out').hidden=true;$('cols').replaceChildren();$('days').hidden=true;$('msg').textContent=m||''}
+let seen=null,audio=null;
+function beep(){try{if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=880;g.gain.value=.2;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}catch(e){}}
+function announce(r){const text=(r.sx?r.sx+' ':'')+r.name+' با شماره نوبت '+r.no.toLocaleString('fa-IR')+' پذیرش شد';
+ const b=el('button',text+' ✕');b.onclick=()=>b.remove();$('news').append(b);beep();navigator.vibrate?.(200);
+ if(window.Notification&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(g=>g.showNotification('پذیرش جدید',{body:text,icon:'icon-192.png',dir:'rtl',tag:r.id})).catch(()=>{})}
+$('bell').onclick=async()=>{try{audio=audio||new AudioContext();await audio.resume();beep()}catch(e){}try{await Notification.requestPermission()}catch(e){}$('bell').textContent='🔔 اعلان فعال است'};
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function logout(m){seen=null;$('bell').hidden=true;$('count').replaceChildren();$('news').replaceChildren();pass='';try{localStorage.removeItem('doc-pass')}catch(e){}$('login').hidden=false;$('out').hidden=true;$('cols').replaceChildren();$('days').hidden=true;$('msg').textContent=m||''}
 const showDate=()=>$('date').textContent=new Date().toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});showDate();
 async function sync(change){if(!pass||(busy&&!change))return;busy=true;const now=new Date();$('date').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
  try{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'doctor',pass,day:sel||iso(now),...change})});
@@ -64,7 +73,7 @@ async function sync(change){if(!pass||(busy&&!change))return;busy=true;const now
 function table(items,onSet,onRow){const t=document.createElement('table');t.className='tb';
  const cell=(tr,tag,text,cls)=>{const c=document.createElement(tag);c.textContent=text;if(cls)c.className=cls;tr.append(c);return c};
  const h=t.insertRow();cell(h,'th','نوبت','n');cell(h,'th','نام');['انتظار','معاینه','پایان'].forEach((x,v)=>{cell(h,'th',x,'t s'+v).style.color='var(--c)'});
- for(const r of items){const tr=t.insertRow();cell(tr,'td',r.no.toLocaleString('fa-IR'));const n=cell(tr,'td',r.name,'nm');if(r.info){const s=document.createElement('small');s.textContent=r.info;n.append(s)}
+ for(const r of items){const tr=t.insertRow();cell(tr,'td',r.no.toLocaleString('fa-IR'));const n=cell(tr,'td',r.name,'nm');if(r.info){const s=document.createElement('small');s.textContent=r.info;n.append(s)}if(r.file){const b=document.createElement('span');b.className='file';b.textContent=r.file;n.append(document.createElement('br'),b)}
   [0,1,2].forEach(v=>{const td=cell(tr,'td',''),m=document.createElement(onSet?'button':'span');m.className='mark s'+v+(r.st===v?' on':'');m.textContent=r.st===v?'✓':'';m.setAttribute('aria-label',['در انتظار','در حال معاینه','پایان معاینه'][v]);if(onSet)m.onclick=()=>onSet(r,v);td.append(m)});
   if(onRow){tr.tabIndex=0;tr.style.cursor='pointer';tr.onclick=onRow(r);tr.onkeydown=e=>{if(e.key==='Enter')tr.click()}}}
  return t}
@@ -72,9 +81,12 @@ const long=k=>new Date(k+'T12:00').toLocaleDateString('fa-IR',{weekday:'long',ye
 function fillDays(days){const t=iso(new Date()),keys=[...new Set([t,...Object.keys(days)])].sort().reverse(),sig=JSON.stringify([keys,days,sel]);$('days').hidden=false;if($('days').dataset.sig===sig)return;$('days').dataset.sig=sig;
  $('days').replaceChildren(...keys.map(k=>new Option((k===t?'امروز، ':'')+long(k)+' ('+(days[k]||0).toLocaleString('fa-IR')+' نفر)',k)));$('days').value=sel||t}
 $('days').onchange=()=>{sel=$('days').value===iso(new Date())?'':$('days').value;$('cols').replaceChildren();sync({})};
-function draw(j){const past=sel&&sel<iso(new Date());const items=[...j.list].sort((a,b)=>a.no-b.no).map(r=>({...r,st:j.st[r.id]??(past?2:0)}));
+function draw(j){const past=sel&&sel<iso(new Date());$('bell').hidden=false;
+ if(!sel){const day=iso(new Date());if(seen&&seen.day===day)j.list.filter(r=>!seen.ids.has(r.id)).forEach(announce);seen={day,ids:new Set([...(seen&&seen.day===day?seen.ids:[]),...j.list.map(r=>r.id)])}}
+ const n=v=>j.list.filter(r=>(j.st[r.id]??(past?2:0))===v).length;
+ $('count').replaceChildren(...[['پذیرش',j.list.length,''],['انتظار',n(0),'s0'],['معاینه',n(1),'s1'],['پایان',n(2),'s2']].map(([l,v,c])=>{const d=el('div','',c);d.append(el('b',v.toLocaleString('fa-IR')),el('small',l));return d}));const items=[...j.list].sort((a,b)=>a.no-b.no).map(r=>({...r,st:j.st[r.id]??(past?2:0)}));
  $('cols').replaceChildren(items.length?table(items,past?null:(r,v)=>sync({id:r.id,st:v})):el('p','در این تاریخ کسی پذیرش نشده.'))}
 $('go').onclick=()=>{pass=$('pw').value.trim();$('pw').value='';sync()};$('out').onclick=()=>{logout();toast('خارج شدید')};
 if(location.hostname.endsWith('github.io'))pass=pass||'test';
 sync();setInterval(sync,5000);
-</script><div id="toast" popover="manual" role="status"></div></body></html>
+</script><div id="news" role="alert"></div><div id="toast" popover="manual" role="status"></div></body></html>

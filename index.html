@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{o
 .legend p{margin:4px 0;font-size:14px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.stats div{background:var(--bg);border-radius:12px;padding:8px 2px}.stats b{display:block;font:28px Lalezar,Vazirmatn,sans-serif;color:var(--pen)}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۸</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۹</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
@@ -167,7 +167,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{o
 </main>
 <button id="add" class="pri">ثبت مراجعه‌کننده</button>
 
-<dialog id="dlg"><h3 id="ftitle"></h3><p id="qNo"></p><div class="card"><label>نام و نام خانوادگی<input id="fn" autocomplete="off" enterkeyhint="next"></label><input id="ln" type="hidden"><label>کد ملی<input id="nid" inputmode="numeric" maxlength="10"></label>
+<dialog id="dlg"><h3 id="ftitle"></h3><p id="qNo"></p><div class="card"><label>نام و نام خانوادگی<input id="fn" autocomplete="off" enterkeyhint="next"></label><input id="ln" type="hidden"><fieldset><legend>عنوان</legend><label><input type="radio" name="sx" id="sxf"> خانم</label><label><input type="radio" name="sx" id="sxm"> آقا</label></fieldset><label>کد ملی<input id="nid" inputmode="numeric" maxlength="10"></label>
 </div><div class="card"><label>نوع بیمه<select id="ins"></select></label>
 <label>مبلغ ویزیت (تومان)<select id="fee"></select></label>
 <fieldset id="payBox"><legend>نوع پرداخت</legend><div id="pays"></div></fieldset>
@@ -294,7 +294,7 @@ function draw(){
  if(!rows.length){const p=document.createElement('p');p.textContent=q?'نامی پیدا نشد.':'برای این روز هنوز کسی ثبت نشده.';$('list').prepend(p)}
 }
 function open(r){edit=r;armed=0;$('del').textContent='حذف';$('del').hidden=!r;
- $('fn').value=r?r.name:'';$('ln').value='';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);syncPay();$('ftitle').textContent=r?'ویرایش مراجعه‌کننده':'مراجعه‌کننده‌ی جدید';fillPay(r?.pay);$('savenext').hidden=!!r;fillFee(r?r.fee:undefined);
+ $('fn').value=r?r.name:'';$('ln').value='';$('sxf').checked=r?.sx==='خانم';$('sxm').checked=r?.sx==='آقا';$('nid').value=r?.nid||'';$('err').textContent='';fillIns(r?.ins);syncPay();$('ftitle').textContent=r?'ویرایش مراجعه‌کننده':'مراجعه‌کننده‌ی جدید';fillPay(r?.pay);$('savenext').hidden=!!r;fillFee(r?r.fee:undefined);
  for(const[g,a,b]of PAIRS){const h=r?has(r,g,a,b):null;$(g+'1').checked=h===true;$(g+'0').checked=h===false;$(a).checked=!!r?.[a];$(b).checked=!!r?.[b]}$('gpro').checked=!!r?.gpro;syncSub();drawQueue();$('dlg').showModal()}
 $('add').onclick=()=>open(null);$('cancel').onclick=()=>$('dlg').close();
 $('save').onclick=()=>{const fn=$('fn').value.trim(),ln=$('ln').value.trim(),nid=en($('nid').value),name=(fn+' '+ln).trim();
@@ -302,7 +302,7 @@ $('save').onclick=()=>{const fn=$('fn').value.trim(),ln=$('ln').value.trim(),nid
  if(nid&&nid.length!==10){$('err').textContent='کد ملی باید ۱۰ رقم باشد.';return}
  const ins=$('ins').value;
  const r=edit||{day:iso(day)};Object.assign(r,{pay:!+$('fee').value?'':document.querySelector('[name=pay]:checked')?.value||'',name,fn,ln,nid,ins,fee:+$('fee').value});
- for(const[g,a,b]of PAIRS){const h=$(g+'1').checked?true:$(g+'0').checked?false:null;r[g]=h;r[a]=h===true&&$(a).checked;r[b]=h===true&&$(b).checked}r.gpro=$('gl1').checked&&$('gpro').checked;if(!r.no)r.no=nextNo(r.day);if(r.st===undefined)r.st=stOf(r);if(!edit)data.push(r);$('dlg').close();draw();store()};
+ for(const[g,a,b]of PAIRS){const h=$(g+'1').checked?true:$(g+'0').checked?false:null;r[g]=h;r[a]=h===true&&$(a).checked;r[b]=h===true&&$(b).checked}r.sx=$('sxf').checked?'خانم':$('sxm').checked?'آقا':'';r.gpro=$('gl1').checked&&$('gpro').checked;if(!r.no)r.no=nextNo(r.day);if(r.st===undefined)r.st=stOf(r);if(!edit)data.push(r);$('dlg').close();draw();store()};
 $('del').onclick=()=>{if(!armed){armed=1;$('del').textContent='مطمئنید؟';return}data.splice(data.indexOf(edit),1);$('dlg').close();draw();store()};
 const move=n=>{day.setDate(day.getDate()+n);$('q').value='';draw()};
 $('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('today').onclick=()=>{day=new Date();$('q').value='';draw()};
@@ -355,7 +355,7 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');naviga
 let syncing=false,sent='';
 async function sync(){const pass=get('nobat-pass')||(location.hostname.endsWith('github.io')?'test':'');if(!pass){$('net').textContent='به بینایی‌سنج وصل نیست (تنظیمات ← اتصال)';return}if(syncing)return;syncing=true;
  const d=iso(new Date());numberOld();
- const row=r=>({id:r.id,no:r.no,name:r.name,info:[info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ')});
+ const row=r=>({id:r.id,no:r.no,name:r.name,sx:r.sx||'',file:info(r,'پرونده','fl','nor','عادی','pro','تدریجی')||'پرونده: ثبت نشده',info:[info(r,'عینک','gl','far','دور','near','نزدیک')].filter(Boolean).join('، ')});
  const all={};for(const r of [...data].sort((a,b)=>a.no-b.no))(all[r.day]=all[r.day]||[]).push(row(r));
  const list=all[d]||[],key=JSON.stringify(all),changed=key!==sent&&data.length>0;
  try{const res=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'secretary',pass,day:d,list,...(changed?{all}:{})})});
