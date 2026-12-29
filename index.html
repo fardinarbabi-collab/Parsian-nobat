@@ -111,16 +111,16 @@ body{font-size:clamp(16px,calc(11px + .9vw),21px)}
 #qNo{margin:0 0 8px;font-weight:700;color:var(--pen)}#queue{max-height:240px;overflow:auto;border-radius:0}#queue li{box-shadow:none;margin:4px 0;padding:6px;cursor:default;background:var(--bg)}#queue li>span{flex:1;font-weight:400}#queue em{background:var(--c)}
 @media(min-width:700px){#list{grid-template-columns:repeat(3,minmax(0,1fr))!important}#dlg #qCard{grid-column:1/-1}}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۱</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۳</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
 <div class="sel" id="pick" hidden><select id="sy" aria-label="سال"></select><select id="sm" aria-label="ماه"></select><select id="sd" aria-label="روز"></select><button id="today">امروز</button></div>
 <input id="q" type="search" placeholder="جستجو: نام، نام خانوادگی یا کد ملی" aria-label="جستجو">
 <div class="sum"><span id="cnt"></span><span id="tot"></span></div>
-<div id="list"></div></section>
+<small id="net" role="status"></small><div id="list"></div></section>
 <section id="vRep" hidden><div class="sel"><select id="ry" aria-label="سال گزارش"></select><select id="rm" aria-label="ماه گزارش"></select></div><div id="rep"></div></section>
-<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div><div class="row"><button id="bale" class="pri">ارسال پشتیبان در بله</button></div><label>یادآور پشتیبان<select id="every"><option value="2">هر ۲ روز</option><option value="7">هر هفته</option><option value="0">خاموش</option></select></label></details><details name="set"><summary>نوع پرداخت</summary><div class="row"><input id="newpay" placeholder="مثلاً چک" aria-label="نوع پرداخت جدید"><button id="addPay" class="pri" style="flex:none">افزودن</button></div><ol id="payList"></ol></details><details name="set"><summary>ظاهر</summary><label><input type="checkbox" id="dark"> حالت تاریک</label><label><input type="checkbox" id="big"> نوشته‌ی درشت</label></details>
+<section id="vSet" hidden><details name="set"><summary>بیمه‌ها</summary><div class="row"><input id="newins" placeholder="نام بیمه" aria-label="نام بیمه"><input id="insfee" inputmode="numeric" placeholder="هزینه (اختیاری)" aria-label="هزینه‌ی ویزیت بیمه"><button id="addIns" class="pri" style="flex:none">افزودن</button></div><ol id="insBox"></ol></details><details name="set"><summary>مبلغ‌های ویزیت</summary><div class="row"><input id="newfee" inputmode="numeric" placeholder="مبلغ به تومان" aria-label="مبلغ جدید"><button id="addFee" class="pri" style="flex:none">افزودن</button></div><ol id="feeBox"></ol></details><details name="set"><summary>پشتیبان‌گیری</summary><div class="row"><button id="bk">ذخیره‌ی فایل</button><button id="rs">بازیابی از فایل</button></div><div class="row"><button id="bale" class="pri">ارسال پشتیبان در بله</button></div><label>یادآور پشتیبان<select id="every"><option value="2">هر ۲ روز</option><option value="7">هر هفته</option><option value="0">خاموش</option></select></label></details><details name="set"><summary>نوع پرداخت</summary><div class="row"><input id="newpay" placeholder="مثلاً چک" aria-label="نوع پرداخت جدید"><button id="addPay" class="pri" style="flex:none">افزودن</button></div><ol id="payList"></ol></details><details name="set"><summary>اتصال به بینایی‌سنج</summary><label>رمز منشی<input id="spw" type="password"></label><button id="spwSave" class="pri">اتصال</button></details><details name="set"><summary>ظاهر</summary><label><input type="checkbox" id="dark"> حالت تاریک</label><label><input type="checkbox" id="big"> نوشته‌ی درشت</label></details>
 <details name="set"><summary>درباره ما</summary><p><b>عینک پارسیان</b><br>این برنامه برای ثبت و مدیریت آسان مراجعه‌کنندگان عینک پارسیان طراحی شده است.</p><p>طراحی و ساخت: فردین اربابی<br>نشانی: گرگان، خیابان ولیعصر، عدالت ۱۰<br>تلفن: <a href="tel:01732227667">۰۱۷۳۲۲۲۷۶۶۷</a><br>اینستاگرام: <a href="https://instagram.com/parsian_optic" target="_blank" rel="noopener"><bdi>parsian_optic</bdi></a></p></details>
 </section>
 <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden><p id="msg" role="status"></p>
@@ -140,6 +140,13 @@ body{font-size:clamp(16px,calc(11px + .9vw),21px)}
 <dialog id="xdlg"><p id="xtext"></p><div class="row"><button id="xbk" class="pri">پشتیبان بگیر</button></div><div class="row"><button id="xgo">خروج بدون پشتیبان</button><button id="xno">ماندن</button></div></dialog>
 <div id="bye" hidden style="position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center"><img src="icon-192.png" alt="" width="96" height="96"><b>خدانگهدار</b><p>برای بستن کامل، دکمه‌ی برگشت گوشی را بزنید.<br>در آیفون، از پایین صفحه به بالا بکشید.</p><button id="stay">بازگشت به برنامه</button></div>
 <dialog id="due"><p><b>⚠️ پشتیبان نگرفتید!</b><br>برای ادامه، از اطلاعات پشتیبان بگیرید.</p><div class="row"><button id="dueFile" class="pri">ذخیره‌ی فایل</button><button id="dueBale">ارسال در بله</button></div></dialog>
+<script>
+// حالت آزمایشی روی گیت‌هاب: به‌جای سرور، حافظه‌ی همین مرورگر
+if(location.hostname.endsWith('github.io')){const real=window.fetch.bind(window);window.fetch=async(u,o)=>{if(u!=='api.php')return real(u,o);
+ const j=JSON.parse(o.body),db=JSON.parse(localStorage.getItem('nobat-test')||'{}'),d=db[j.day]||{list:[],st:{}};
+ if(j.role==='secretary')d.list=j.list;else if('id'in j)d.st[j.id]=j.st;
+ db[j.day]=d;localStorage.setItem('nobat-test',JSON.stringify(db));return new Response(JSON.stringify(d))}}
+</script>
 <script>
 const $=id=>document.getElementById(id),KEY='nobat1';
 let data=[],edit=null,day=new Date(),armed=0;
@@ -213,7 +220,7 @@ $('sy').onchange=$('sm').onchange=$('sd').onchange=()=>{const y=+$('sy').value,m
 const ST=['در انتظار','در حال معاینه','پایان معاینه'];
 const stOf=r=>r.st??(r.day<iso(new Date())?2:0);
 const nextNo=d=>Math.max(0,...data.filter(x=>x.day===d).map(x=>x.no||0))+1;
-function numberOld(){for(const r of data)if(!r.no)r.no=nextNo(r.day)}
+function numberOld(){let c=0;for(const r of data){if(!r.no){r.no=nextNo(r.day);c=1}if(!r.id){r.id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);c=1}}if(c)store()}
 function setSt(r,v){r.st=v;store();draw()}
 function drawQueue(){const d=edit?edit.day:iso(day),rows=data.filter(r=>r.day===d).sort((a,b)=>a.no-b.no);
  $('qTitle').textContent='پذیرش‌شدگان این روز ('+fa(rows.length)+' نفر)';$('qNo').textContent='شماره نوبت: '+fa(edit?edit.no:nextNo(d));
@@ -231,9 +238,8 @@ function draw(){
   n.textContent=fa(r.no);a.textContent=r.name;f.textContent=fa(r.fee);
   s.textContent=[q&&sh(new Date(r.day+'T12:00')),r.nid&&'کد ملی: '+r.nid,r.ins,r.pay,info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ');
   if(data.some(x=>x!==r&&x.day<r.day&&(r.nid?x.nid===r.nid:norm(x.name)===norm(r.name)))){const b=document.createElement('em');b.textContent='مراجعه‌ی قبلی';a.append(b)}m.append(a,s);li.append(n,m,f);li.tabIndex=0;li.onclick=()=>open(r);li.onkeydown=e=>{if(e.key==='Enter'&&e.target===li)open(r)};
-  const v=stOf(r),acts=document.createElement('div');acts.className='acts';
-  for(const[to,label]of[[[1,'شروع معاینه']],[[0,'برگشت به انتظار'],[2,'پایان معاینه']],[[1,'برگشت به معاینه']]][v]){const b=document.createElement('button');b.textContent=label;b.className='s'+to;b.onclick=e=>{e.stopPropagation();setSt(r,to)};acts.append(b)}
-  li.append(acts);return[v,li]});
+  const v=stOf(r);
+  return[v,li]});
  $('list').replaceChildren(...ST.map((name,v)=>{const col=document.createElement('section'),h=document.createElement('h2'),ol=document.createElement('ol'),mine=cards.filter(c=>c[0]===v).map(c=>c[1]);
   col.className='col c'+v;h.textContent=name+' ('+fa(mine.length)+')';ol.append(...mine);col.append(h,ol);return col}));
  if(!rows.length){const p=document.createElement('p');p.textContent=q?'نامی پیدا نشد.':'برای این روز هنوز کسی ثبت نشده.';$('list').prepend(p)}
@@ -297,5 +303,15 @@ $('due').oncancel=e=>e.preventDefault();
 $('every').onchange=()=>{put('nobat-every',$('every').value);checkDue()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDue()});checkDue();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();
-draw();
+let syncing=false;
+async function sync(){const pass=get('nobat-pass')||(location.hostname.endsWith('github.io')?'test':'');if(!pass){$('net').textContent='به بینایی‌سنج وصل نیست (تنظیمات ← اتصال)';return}if(syncing)return;syncing=true;
+ const d=iso(new Date());numberOld();
+ const list=data.filter(r=>r.day===d).sort((a,b)=>a.no-b.no).map(r=>({id:r.id,no:r.no,name:r.name,info:[info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ')}));
+ try{const res=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'secretary',pass,day:d,list})});
+  if(res.status===401){$('net').textContent='رمز منشی درست نیست';return}if(!res.ok)throw 0;const j=await res.json();let c=0;
+  for(const r of data)if(r.day===d){const v=j.st[r.id]??0;if(r.st!==v){r.st=v;c=1}}
+  $('net').textContent='متصل به بینایی‌سنج ✓';if(c){store();draw();if($('dlg').open)drawQueue()}
+ }catch(e){$('net').textContent='اتصال برقرار نیست؛ دوباره تلاش می‌شود'}finally{syncing=false}}
+$('spwSave').onclick=()=>{put('nobat-pass',$('spw').value.trim());$('spw').value='';tab('d');sync()};
+draw();sync();setInterval(sync,5000);
 </script></body></html>

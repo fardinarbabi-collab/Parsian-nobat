@@ -1,0 +1,41 @@
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>پنل بینایی‌سنج</title>
+<link rel="manifest" href="doctor.webmanifest"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#1e3a8a">
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#17222e}@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f141b;--paper:#1b222b;--ink:#e8edf3}}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:700}[hidden]{display:none!important}
+input,button{font:inherit;border-radius:12px;min-height:46px;padding:6px 14px;border:1px solid var(--c,#1d4ed8);background:var(--paper);color:var(--ink)}
+#login{max-width:340px;margin:40px auto;display:grid;gap:10px}#cols{display:grid;gap:12px}@media(min-width:700px){#cols{grid-template-columns:repeat(3,1fr);align-items:start}}
+section{border-radius:16px;padding:8px;border-top:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}h2{font-size:17px;margin:0 4px 8px;color:var(--c)}
+article{background:var(--paper);border-radius:12px;padding:10px;margin-bottom:8px}small{display:block;opacity:.7}article div{display:flex;gap:6px;margin-top:8px}article button{flex:1}
+.s0{--c:#b45309}.s1{--c:#2563eb}.s2{--c:#15803d}#msg{color:#b3261e}
+</style></head><body><header><span>پنل بینایی‌سنج<small id="date"></small></span><button id="out" hidden>خروج</button></header>
+<div id="login"><input id="pw" type="password" placeholder="رمز بینایی‌سنج" aria-label="رمز"><button id="go">ورود</button></div>
+<p id="msg" role="status"></p><div id="cols"></div>
+<script>
+// حالت آزمایشی روی گیت‌هاب: به‌جای سرور، حافظه‌ی همین مرورگر
+if(location.hostname.endsWith('github.io')){const real=window.fetch.bind(window);window.fetch=async(u,o)=>{if(u!=='api.php')return real(u,o);
+ const j=JSON.parse(o.body),db=JSON.parse(localStorage.getItem('nobat-test')||'{}'),d=db[j.day]||{list:[],st:{}};
+ if(j.role==='secretary')d.list=j.list;else if('id'in j)d.st[j.id]=j.st;
+ db[j.day]=d;localStorage.setItem('nobat-test',JSON.stringify(db));return new Response(JSON.stringify(d))}}
+</script>
+<script>
+const $=id=>document.getElementById(id),ST=['در انتظار','در حال معاینه','پایان معاینه'];
+let pass='',busy=false;try{pass=localStorage.getItem('doc-pass')||''}catch(e){}
+const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function logout(m){pass='';try{localStorage.removeItem('doc-pass')}catch(e){}$('login').hidden=false;$('out').hidden=true;$('cols').replaceChildren();$('msg').textContent=m||''}
+async function sync(change){if(!pass||(busy&&!change))return;busy=true;const now=new Date();$('date').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});
+ try{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'doctor',pass,day:iso(now),...change})});
+  if(r.status===401)return logout('رمز درست نیست.');if(!r.ok)throw 0;const j=await r.json();
+  try{localStorage.setItem('doc-pass',pass)}catch(e){}$('login').hidden=true;$('out').hidden=false;$('msg').textContent='';draw(j)
+ }catch(e){$('msg').textContent='اتصال برقرار نیست؛ دوباره تلاش می‌شود.'}finally{busy=false}}
+function draw(j){$('cols').replaceChildren(...ST.map((name,v)=>{const s=el('section','','s'+v),mine=j.list.filter(r=>(j.st[r.id]??0)===v);
+ s.append(el('h2',name+' ('+mine.length.toLocaleString('fa-IR')+')'));
+ for(const r of mine){const a=el('article'),acts=el('div');a.append(el('b',r.no.toLocaleString('fa-IR')+' — '+r.name),el('small',r.info));
+  for(const[to,label]of[[[1,'شروع معاینه']],[[0,'برگشت به انتظار'],[2,'اتمام معاینه']],[[1,'برگشت به معاینه']]][v]){const b=el('button',label,'s'+to);b.onclick=()=>sync({id:r.id,st:to});acts.append(b)}
+  a.append(acts);s.append(a)}return s}))}
+$('go').onclick=()=>{pass=$('pw').value.trim();$('pw').value='';sync()};$('out').onclick=()=>logout();
+if(location.hostname.endsWith('github.io'))pass=pass||'test';
+sync();setInterval(sync,5000);
+</script></body></html>
