@@ -5,10 +5,14 @@
 *{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);background:var(--bg);color:var(--ink);font:17px/1.7 Vazirmatn,Tahoma,sans-serif}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 0;font-weight:700}[hidden]{display:none!important}
 input,button{font:inherit;border-radius:12px;min-height:46px;padding:6px 14px;border:1px solid var(--c,#1d4ed8);background:var(--paper);color:var(--ink)}
-#login{max-width:340px;margin:40px auto;display:grid;gap:10px}#cols{display:grid;gap:12px}@media(min-width:700px){#cols{grid-template-columns:repeat(3,1fr);align-items:start}}
+#login{max-width:340px;margin:40px auto;display:grid;gap:10px}
 section{border-radius:16px;padding:8px;border-top:5px solid var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}h2{font-size:17px;margin:0 4px 8px;color:var(--c)}
 article{background:var(--paper);border-radius:12px;padding:10px;margin-bottom:8px}small{display:block;opacity:.7}article div{display:flex;gap:6px;margin-top:8px}article button{flex:1}
 .s0{--c:#b45309}.s1{--c:#2563eb}.s2{--c:#15803d}#msg{color:#b3261e}
+.tb{width:100%;border-collapse:separate;border-spacing:0 6px;table-layout:fixed}.tb th{font-size:12px;padding:2px}.tb td{background:var(--paper);padding:8px 3px;text-align:center;vertical-align:middle}
+.tb td.nm{text-align:start;overflow-wrap:anywhere}.tb small{display:block;font-size:12px;opacity:.7}.tb .n{width:34px}.tb .t{width:58px}
+.tb .mark{display:block;width:100%;min-height:38px;padding:0;border:1px solid var(--c);border-radius:10px;color:var(--c);background:none;font:inherit;line-height:36px}.tb .mark.on{background:var(--c);color:#fff}
+.s0{--c:#b45309}.s1{--c:#2563eb}.s2{--c:#15803d}
 </style></head><body><header><span>پنل بینایی‌سنج<small id="date"></small></span><button id="out" hidden>خروج</button></header>
 <div id="login"><input id="pw" type="password" placeholder="رمز بینایی‌سنج" aria-label="رمز"><button id="go">ورود</button></div>
 <p id="msg" role="status"></p><div id="cols"></div>
@@ -30,11 +34,15 @@ async function sync(change){if(!pass||(busy&&!change))return;busy=true;const now
   if(r.status===401)return logout('رمز درست نیست.');if(!r.ok)throw 0;const j=await r.json();
   try{localStorage.setItem('doc-pass',pass)}catch(e){}$('login').hidden=true;$('out').hidden=false;$('msg').textContent='';draw(j)
  }catch(e){$('msg').textContent='اتصال برقرار نیست؛ دوباره تلاش می‌شود.'}finally{busy=false}}
-function draw(j){$('cols').replaceChildren(...ST.map((name,v)=>{const s=el('section','','s'+v),mine=j.list.filter(r=>(j.st[r.id]??0)===v);
- s.append(el('h2',name+' ('+mine.length.toLocaleString('fa-IR')+')'));
- for(const r of mine){const a=el('article'),acts=el('div');a.append(el('b',r.no.toLocaleString('fa-IR')+' — '+r.name),el('small',r.info));
-  for(const[to,label]of[[[1,'شروع معاینه']],[[0,'برگشت به انتظار'],[2,'اتمام معاینه']],[[1,'برگشت به معاینه']]][v]){const b=el('button',label,'s'+to);b.onclick=()=>sync({id:r.id,st:to});acts.append(b)}
-  a.append(acts);s.append(a)}return s}))}
+function table(items,onSet,onRow){const t=document.createElement('table');t.className='tb';
+ const cell=(tr,tag,text,cls)=>{const c=document.createElement(tag);c.textContent=text;if(cls)c.className=cls;tr.append(c);return c};
+ const h=t.insertRow();cell(h,'th','نوبت','n');cell(h,'th','نام');['انتظار','معاینه','پایان'].forEach((x,v)=>{cell(h,'th',x,'t s'+v).style.color='var(--c)'});
+ for(const r of items){const tr=t.insertRow();cell(tr,'td',r.no.toLocaleString('fa-IR'));const n=cell(tr,'td',r.name,'nm');if(r.info){const s=document.createElement('small');s.textContent=r.info;n.append(s)}
+  [0,1,2].forEach(v=>{const td=cell(tr,'td',''),m=document.createElement(onSet?'button':'span');m.className='mark s'+v+(r.st===v?' on':'');m.textContent=r.st===v?'✓':'';m.setAttribute('aria-label',['در انتظار','در حال معاینه','پایان معاینه'][v]);if(onSet)m.onclick=()=>onSet(r,v);td.append(m)});
+  if(onRow){tr.tabIndex=0;tr.style.cursor='pointer';tr.onclick=onRow(r);tr.onkeydown=e=>{if(e.key==='Enter')tr.click()}}}
+ return t}
+function draw(j){const items=[...j.list].sort((a,b)=>a.no-b.no).map(r=>({...r,st:j.st[r.id]??0}));
+ $('cols').replaceChildren(items.length?table(items,(r,v)=>sync({id:r.id,st:v})):el('p','هنوز کسی پذیرش نشده.'))}
 $('go').onclick=()=>{pass=$('pw').value.trim();$('pw').value='';sync()};$('out').onclick=()=>logout();
 if(location.hostname.endsWith('github.io'))pass=pass||'test';
 sync();setInterval(sync,5000);
