@@ -36,7 +36,9 @@ button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{o
 .tb td:first-child{border-inline-start:1px solid var(--line);border-start-start-radius:14px;border-end-start-radius:14px;font:22px Lalezar,Vazirmatn,sans-serif;color:var(--pen)}
 .tb td:last-child{border-inline-end:1px solid var(--line);border-start-end-radius:14px;border-end-end-radius:14px}
 .tb .nm{font-weight:700}.tb small{font-weight:400}.tb .mark{border-width:1.5px;border-radius:50%;width:38px;height:38px;margin:auto}
-header.hero{margin:0 -12px 14px;padding:20px 16px}header.hero small{display:block;opacity:1}#out{background:#ffffff1f;color:#fff;border-color:#ffffff66}#login{background:var(--paper);padding:20px;border-radius:18px}#go{background:#0f6f78;color:#fff;border:0}</style></head><body><header class="hero"><span>پنل بینایی‌سنج<small id="date"></small></span><button id="out" hidden>خروج</button></header>
+header.hero{margin:0 -12px 14px;padding:20px 16px}header.hero small{display:block;opacity:1}#out{background:#ffffff1f;color:#fff;border-color:#ffffff66}#login{background:var(--paper);padding:20px;border-radius:18px}#go{background:#0f6f78;color:#fff;border:0}
+#toast{position:fixed;inset:auto;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);margin:0;border:0;border-radius:30px;padding:10px 22px;background:#0f6f78;color:#fff;font:700 15px Vazirmatn,Tahoma,sans-serif;box-shadow:0 6px 20px #0004;width:max-content;max-width:90vw;pointer-events:none}
+.tb .n{width:52px}.tb td:first-child{font-size:28px!important;background:#135e96;color:#fff}</style></head><body><header class="hero"><span>پنل بینایی‌سنج<small id="date"></small></span><button id="out" hidden>خروج</button></header>
 <div id="login"><input id="pw" type="password" placeholder="رمز بینایی‌سنج" aria-label="رمز"><button id="go">ورود</button></div>
 <p id="msg" role="status"></p><div id="cols"></div>
 <script>
@@ -51,10 +53,11 @@ const $=id=>document.getElementById(id),ST=['در انتظار','در حال م�
 let pass='',busy=false;try{pass=localStorage.getItem('doc-pass')||''}catch(e){}
 const iso=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(n=>String(n).padStart(2,'0')).join('-');
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function toast(t){const e=document.getElementById('toast');e.textContent=t;try{if(e.matches(':popover-open'))e.hidePopover();e.showPopover()}catch(x){}clearTimeout(e.t);e.t=setTimeout(()=>{try{e.hidePopover()}catch(x){}},1800)}
 function logout(m){pass='';try{localStorage.removeItem('doc-pass')}catch(e){}$('login').hidden=false;$('out').hidden=true;$('cols').replaceChildren();$('msg').textContent=m||''}
 async function sync(change){if(!pass||(busy&&!change))return;busy=true;const now=new Date();$('date').textContent=now.toLocaleDateString('fa-IR',{weekday:'long',month:'long',day:'numeric'});
  try{const r=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'doctor',pass,day:iso(now),...change})});
-  if(r.status===401)return logout('رمز درست نیست.');if(!r.ok)throw 0;const j=await r.json();
+  if(r.status===401)return logout('رمز درست نیست.');if(!r.ok)throw 0;const j=await r.json();if(change)toast(['به انتظار برگشت','معاینه شروع شد','معاینه تمام شد ✓'][change.st]);
   try{localStorage.setItem('doc-pass',pass)}catch(e){}$('login').hidden=true;$('out').hidden=false;$('msg').textContent='';draw(j)
  }catch(e){$('msg').textContent='اتصال برقرار نیست؛ دوباره تلاش می‌شود.'}finally{busy=false}}
 function table(items,onSet,onRow){const t=document.createElement('table');t.className='tb';
@@ -66,7 +69,7 @@ function table(items,onSet,onRow){const t=document.createElement('table');t.clas
  return t}
 function draw(j){const items=[...j.list].sort((a,b)=>a.no-b.no).map(r=>({...r,st:j.st[r.id]??0}));
  $('cols').replaceChildren(items.length?table(items,(r,v)=>sync({id:r.id,st:v})):el('p','هنوز کسی پذیرش نشده.'))}
-$('go').onclick=()=>{pass=$('pw').value.trim();$('pw').value='';sync()};$('out').onclick=()=>logout();
+$('go').onclick=()=>{pass=$('pw').value.trim();$('pw').value='';sync()};$('out').onclick=()=>{logout();toast('خارج شدید')};
 if(location.hostname.endsWith('github.io'))pass=pass||'test';
 sync();setInterval(sync,5000);
-</script></body></html>
+</script><div id="toast" popover="manual" role="status"></div></body></html>
