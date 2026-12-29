@@ -18,10 +18,19 @@ $db = json_decode(substr(stream_get_contents($f), strlen($guard)), true) ?: [];
 $d = $db[$day] ?? ['list' => [], 'st' => []];
 $changed = false;
 if ($role === 'secretary' && isset($in['list']) && is_array($in['list']) && $in['list'] !== $d['list']) { $d['list'] = $in['list']; $changed = true; }
+// همه‌ی روزها (فقط وقتی چیزی در برنامه‌ی منشی تغییر کرده فرستاده می‌شود)
+if ($role === 'secretary' && !empty($in['all']) && is_array($in['all'])) {
+  $new = [];
+  foreach ($in['all'] as $k => $l) if (preg_match('/^\d{4}-\d{2}-\d{2}$/', $k) && is_array($l)) $new[$k] = ['list' => $l, 'st' => $db[$k]['st'] ?? []];
+  if (isset($db[$day]) && !isset($new[$day])) $new[$day] = ['list' => [], 'st' => $db[$day]['st']];
+  $db = $new; $d = $db[$day] ?? $d; $changed = true;
+}
 if ($role === 'doctor' && isset($in['id'], $in['st']) && in_array($in['st'], [0, 1, 2], true)) { $d['st'][(string)$in['id']] = $in['st']; $changed = true; }
 if ($changed) {
-  $db[$day] = $d; ksort($db); $db = array_slice($db, -7, null, true);
+  $db[$day] = $d; ksort($db);
   rewind($f); ftruncate($f, 0); fwrite($f, $guard . json_encode($db, JSON_UNESCAPED_UNICODE));
 }
 flock($f, LOCK_UN);
-out(['list' => $d['list'], 'st' => (object)$d['st']]);
+$days = [];
+foreach ($db as $k => $v) if (!empty($v['list'])) $days[$k] = count($v['list']);
+out(['list' => $d['list'], 'st' => (object)$d['st'], 'days' => (object)$days]);

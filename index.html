@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{o
 .legend p{margin:4px 0;font-size:14px}.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-inline-end:6px}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}.stats div{background:var(--bg);border-radius:12px;padding:8px 2px}.stats b{display:block;font:28px Lalezar,Vazirmatn,sans-serif;color:var(--pen)}
 </style></head><body><main>
-<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۷</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
+<div class="top"><img src="icon-192.png" alt=""><div>نوبت‌دهی<br><small>عینک پارسیان · نسخه ۱۸</small></div><button id="theme" aria-label="حالت تاریک">🌙</button><button id="exit">خروج</button></div>
 <div class="tabs"><button id="tDay">روزانه</button><button id="tRep">گزارش</button><button id="tSet">تنظیمات</button></div>
 <header><div class="day"><button id="prev">روز قبل</button><div><b id="wd"></b><span id="dt"></span></div><button id="next">روز بعد</button></div></header>
 <section id="vDay">
@@ -183,8 +183,8 @@ button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{o
 // حالت آزمایشی روی گیت‌هاب: به‌جای سرور، حافظه‌ی همین مرورگر
 if(location.hostname.endsWith('github.io')){const real=window.fetch.bind(window);window.fetch=async(u,o)=>{if(u!=='api.php')return real(u,o);
  const j=JSON.parse(o.body),db=JSON.parse(localStorage.getItem('nobat-test')||'{}'),d=db[j.day]||{list:[],st:{}};
- if(j.role==='secretary')d.list=j.list;else if('id'in j)d.st[j.id]=j.st;
- db[j.day]=d;localStorage.setItem('nobat-test',JSON.stringify(db));return new Response(JSON.stringify(d))}}
+ if(j.role==='secretary'){d.list=j.list;if(j.all){for(const k in db)db[k].list=[];for(const k in j.all)db[k]={list:j.all[k],st:db[k]?.st||{}};db[j.day]=db[j.day]||d;db[j.day].list=j.list}}else if('id'in j)d.st[j.id]=j.st;
+ if(!j.all)db[j.day]=d;d.days=undefined;const days={};for(const k in db)if(db[k].list.length)days[k]=db[k].list.length;const res={...(db[j.day]||d),days};localStorage.setItem('nobat-test',JSON.stringify(db));return new Response(JSON.stringify(res))}}
 </script>
 <script>
 const $=id=>document.getElementById(id),KEY='nobat1';
@@ -352,12 +352,14 @@ $('due').oncancel=e=>e.preventDefault();
 $('every').onchange=()=>{put('nobat-every',$('every').value);checkDue()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkDue()});checkDue();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');navigator.storage?.persist?.();
-let syncing=false;
+let syncing=false,sent='';
 async function sync(){const pass=get('nobat-pass')||(location.hostname.endsWith('github.io')?'test':'');if(!pass){$('net').textContent='به بینایی‌سنج وصل نیست (تنظیمات ← اتصال)';return}if(syncing)return;syncing=true;
  const d=iso(new Date());numberOld();
- const list=data.filter(r=>r.day===d).sort((a,b)=>a.no-b.no).map(r=>({id:r.id,no:r.no,name:r.name,info:[info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ')}));
- try{const res=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'secretary',pass,day:d,list})});
-  if(res.status===401){$('net').textContent='رمز منشی درست نیست';return}if(!res.ok)throw 0;const j=await res.json();let c=0;
+ const row=r=>({id:r.id,no:r.no,name:r.name,info:[info(r,'عینک','gl','far','دور','near','نزدیک'),info(r,'پرونده','fl','nor','عادی','pro','تدریجی')].filter(Boolean).join('، ')});
+ const all={};for(const r of [...data].sort((a,b)=>a.no-b.no))(all[r.day]=all[r.day]||[]).push(row(r));
+ const list=all[d]||[],key=JSON.stringify(all),changed=key!==sent&&data.length>0;
+ try{const res=await fetch('api.php',{method:'POST',body:JSON.stringify({role:'secretary',pass,day:d,list,...(changed?{all}:{})})});
+  if(res.status===401){$('net').textContent='رمز منشی درست نیست';return}if(!res.ok)throw 0;const j=await res.json();let c=0;sent=key;
   for(const r of data)if(r.day===d){const v=j.st[r.id]??0;if(r.st!==v){r.st=v;c=1}}
   $('net').textContent='متصل به بینایی‌سنج ✓';if(c){store();draw();if($('dlg').open)drawQueue()}
  }catch(e){$('net').textContent='اتصال برقرار نیست؛ دوباره تلاش می‌شود'}finally{syncing=false}}
